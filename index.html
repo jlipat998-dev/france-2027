@@ -203,7 +203,7 @@
     <div id="lock">
       <p style="margin:0 0 10px">Билеты зашифрованы. Чтобы их открыть, введите пароль, который прислала Юля.</p>
       <form id="pwform" style="display:flex;gap:8px;flex-wrap:wrap">
-        <input id="pw" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="xxxx-xxxx-xxxx"
+        <input id="pw" type="text" inputmode="numeric" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Пароль"
           style="flex:1;min-width:180px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)">
         <button type="submit" style="font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:var(--card)">Открыть</button>
       </form>
@@ -261,7 +261,7 @@
     const v=await getVault();
     const salt=v.slice(0,16), iv=v.slice(16,28), ct=v.slice(28);
     const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
-    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:2000000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
     const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct);
     return JSON.parse(new TextDecoder().decode(pt));
   }
