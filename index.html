@@ -76,6 +76,23 @@
   <a href="#contacts">Контакты</a>
 </nav>
 
+<section id="vault">
+  <h2 style="margin-top:20px">🔒 Билеты и брони</h2>
+  <div class="card" style="border:2px solid var(--accent)">
+    <div id="lock">
+      <p style="margin:0 0 10px">Билеты зашифрованы. Чтобы их открыть, введите пароль, который прислала Юля.</p>
+      <form id="pwform" style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="pw" type="text" inputmode="numeric" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Пароль"
+          style="flex:1;min-width:180px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)">
+        <button type="submit" style="font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:var(--card)">Открыть</button>
+      </form>
+      <label style="display:block;margin-top:8px;font-size:14px" class="muted"><input type="checkbox" id="remember"> Запомнить на этом телефоне</label>
+      <p id="msg" class="muted" style="margin:8px 0 0;font-size:14px"></p>
+    </div>
+    <div id="unlocked" hidden></div>
+  </div>
+</section>
+
 <section id="todo">
   <div class="alert">
     <h3>Что нужно решить до поездки</h3>
@@ -194,23 +211,6 @@
       <h3>Аня</h3>
       <div class="sub"><span class="tag b">группа 2</span> · поезд, место 253</div>
     </div>
-  </div>
-</section>
-
-<section id="vault">
-  <h2>🔒 Билеты и брони</h2>
-  <div class="card">
-    <div id="lock">
-      <p style="margin:0 0 10px">Билеты зашифрованы. Чтобы их открыть, введите пароль, который прислала Юля.</p>
-      <form id="pwform" style="display:flex;gap:8px;flex-wrap:wrap">
-        <input id="pw" type="text" inputmode="numeric" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Пароль"
-          style="flex:1;min-width:180px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)">
-        <button type="submit" style="font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:var(--card)">Открыть</button>
-      </form>
-      <label style="display:block;margin-top:8px;font-size:14px" class="muted"><input type="checkbox" id="remember"> Запомнить на этом телефоне</label>
-      <p id="msg" class="muted" style="margin:8px 0 0;font-size:14px"></p>
-    </div>
-    <div id="unlocked" hidden></div>
   </div>
 </section>
 
