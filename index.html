@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Франция · февраль 2027 — программа и документы</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fff; --ink:#1d2330; --muted:#6b7280; --line:#e6e2d9;
+    --accent:#1f4e79; --accent-soft:#e8eff7; --warn:#9a3412; --warn-soft:#fff3e8;
+    --a:#2563eb; --b:#0f766e;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14171c; --card:#1c2027; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323c;
+      --accent:#8fb8e8; --accent-soft:#1e2a3a; --warn:#fdba74; --warn-soft:#2d2118; --a:#7aa7ff; --b:#5eead4; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+  header h1{font-size:28px;line-height:1.2;margin:8px 0 4px}
+  header p{margin:0;color:var(--muted)}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin:16px 0 8px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+  nav a{color:var(--accent);text-decoration:none;font-weight:600;font-size:14px;padding:6px 10px;border-radius:999px;background:var(--accent-soft)}
+  h2{font-size:20px;margin:32px 0 12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+  .route{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-weight:600}
+  .route span.arrow{color:var(--muted)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+  .tag.a{color:var(--a)} .tag.b{color:var(--b)} .tag.all{color:var(--muted)}
+  .day{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+  .day:first-of-type{border-top:0}
+  .date{font-weight:700}
+  .date small{display:block;color:var(--muted);font-weight:500}
+  .item{margin:0 0 10px}
+  .item:last-child{margin-bottom:0}
+  .t{font-variant-numeric:tabular-nums;font-weight:700}
+  .muted{color:var(--muted)}
+  .todo{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:6px 10px;font-size:14px;margin-top:6px}
+  .alert{background:var(--warn-soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:14px 16px}
+  .alert h3{margin:0 0 8px;font-size:16px;color:var(--warn)}
+  .alert ol{margin:0;padding-left:20px}
+  .alert li{margin:4px 0}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:13px;color:var(--muted);font-weight:600}
+  td.num{font-variant-numeric:tabular-nums}
+  .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+  .person h3{margin:0 0 4px;font-size:17px}
+  .person .sub{color:var(--muted);font-size:13px;margin-bottom:10px}
+  .doc{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);margin-top:6px;font-size:14px}
+  .doc:hover{border-color:var(--accent)}
+  .doc b{color:var(--accent)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;background:var(--accent-soft);padding:1px 6px;border-radius:4px}
+  img.hotel{width:100%;border-radius:10px;display:block;margin-bottom:10px;max-height:260px;object-fit:cover}
+  a{color:var(--accent)}
+  @media (max-width:520px){ .day{grid-template-columns:1fr;gap:4px} }
+  @media print{ nav{display:none} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p>4–13 февраля 2027 · Юля, Максим, Аня, Даша</p>
+  <h1>Франция: Париж → Мерибель → Женева</h1>
+  <p>Программа поездки в одном месте. Сами билеты у Юли, а копии лежат в общей семейной папке.</p>
+</header>
+
+<nav>
+  <a href="#todo">Что ещё не готово</a>
+  <a href="#program">Программа</a>
+  <a href="#docs">Кто где</a>
+  <a href="#hotel">Отель</a>
+  <a href="#contacts">Контакты</a>
+</nav>
+
+<section id="todo">
+  <div class="alert">
+    <h3>Что нужно решить до поездки</h3>
+    <ol>
+      <li><b>Жильё в Париже на 4–7 февраля</b>: в папке нет брони.</li>
+      <li><b>Номер Deluxe (на имя Максима) забронирован до 12 февраля</b>, а улетаем 13-го. Не хватает одной ночи: продлить или переселиться в номер Standard.</li>
+      <li><b>В письме отеля опечатки в датах</b>: у первого номера заезд указан как «January 07», а 7 февраля 2027 года не понедельник, а воскресенье. Лучше попросить отель прислать исправленное подтверждение.</li>
+      <li><b>Трансфер Мутье → Мерибель</b> 7 февраля (поезд приходит в 16:20, ехать около 18 км).</li>
+      <li><b>Трансфер Мерибель → аэропорт Женевы</b> 13 февраля. Рейс в 10:50, дорога 2–2,5 часа по снегу, так что выезжать нужно около 06:00–06:30.</li>
+      <li>Сообщить отелю время прибытия (они просят об этом в письме).</li>
+    </ol>
+  </div>
+</section>
+
+<section id="program">
+  <h2>Программа по дням</h2>
+  <p class="muted" style="margin-top:-4px">Летим двумя группами: <span class="tag a">Юля + Даша</span> и <span class="tag b">Максим + Аня</span>. Время везде местное.</p>
+
+  <div class="card">
+    <div class="day">
+      <div class="date">4 фев<small>четверг</small></div>
+      <div>
+        <div class="item">
+          <span class="tag b">Максим + Аня</span>
+          <div class="route"><span class="t">02:05</span> Внуково (A) <span class="arrow">→</span> <span class="t">06:15</span> Стамбул (IST)</div>
+          <div class="muted">TK 412</div>
+          <div class="route"><span class="t">09:05</span> Стамбул <span class="arrow">→</span> <span class="t">10:55</span> Париж CDG, терминал 1</div>
+          <div class="muted">TK 1831</div>
+        </div>
+        <div class="item">
+          <span class="tag a">Юля + Даша</span>
+          <div class="route"><span class="t">07:55</span> Внуково (A) <span class="arrow">→</span> <span class="t">12:00</span> Стамбул (IST)</div>
+          <div class="muted">TK 420</div>
+          <div class="route"><span class="t">14:50</span> Стамбул <span class="arrow">→</span> <span class="t">16:35</span> Париж CDG, терминал 1</div>
+          <div class="muted">TK 1833</div>
+        </div>
+        <div class="todo">Жильё в Париже не забронировано</div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="date">5–6 фев<small>пт – сб</small></div>
+      <div><div class="item">Париж, свободные дни.</div></div>
+    </div>
+
+    <div class="day">
+      <div class="date">7 фев<small>воскресенье</small></div>
+      <div>
+        <div class="item">
+          <span class="tag all">все вместе</span>
+          <div class="route"><span class="t">11:42</span> Paris Gare de Lyon <span class="arrow">→</span> <span class="t">16:20</span> Moûtiers-Salins-Brides-les-Bains</div>
+          <div class="muted">TGV INOUI 933 · 1-й класс · вагон 2, верхний этаж</div>
+          <div class="muted">Места: Юля 249 · Максим 252 · Аня 253 · Даша 254</div>
+          <div class="muted">Посадка закрывается за 2 минуты до отправления. Чемоданы нужно подписать (это обязательно).</div>
+        </div>
+        <div class="item">Переезд в Мерибель и заселение в <b>Le Grand Cœur &amp; Spa</b>.</div>
+        <div class="todo">Трансфер из Мутье не забронирован</div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="date">8–11 фев<small>пн – чт</small></div>
+      <div><div class="item">Мерибель: лыжи и спа.</div></div>
+    </div>
+
+    <div class="day">
+      <div class="date">12 фев<small>пятница</small></div>
+      <div>
+        <div class="item">Мерибель.</div>
+        <div class="todo">По брони выезд из номера Deluxe 12-го, а улетаем 13-го</div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="date">13 фев<small>суббота</small></div>
+      <div>
+        <div class="item">Выезд из отеля, дорога в аэропорт Женевы.</div>
+        <div class="item">
+          <span class="tag all">все вместе</span>
+          <div class="route"><span class="t">10:50</span> Женева (GVA, терминал 1) <span class="arrow">→</span> <span class="t">16:05</span> Стамбул</div>
+          <div class="muted">TK 1918</div>
+        </div>
+        <div class="item">
+          <span class="tag a">Юля + Даша</span>
+          <div class="route"><span class="t">19:30</span> Стамбул <span class="arrow">→</span> <span class="t">23:35</span> Внуково</div>
+          <div class="muted">TK 409</div>
+        </div>
+        <div class="item">
+          <span class="tag b">Максим + Аня</span>
+          <div class="route"><span class="t">20:30</span> Стамбул <span class="arrow">→</span> <span class="t">00:35</span> Внуково <span class="muted">(14 фев)</span></div>
+          <div class="muted">TK 411</div>
+        </div>
+        <div class="todo">Трансфер в Женеву не забронирован</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="docs">
+  <h2>Кто как едет</h2>
+  <p class="muted" style="margin-top:-4px">Багаж Turkish Airlines: 23 кг на человека. На поезде можно 2 чемодана и 1 ручную кладь на человека.</p>
+  <div class="people">
+    <div class="card person">
+      <h3>Юля</h3>
+      <div class="sub"><span class="tag a">группа 1</span> · поезд, место 249</div>
+    </div>
+    <div class="card person">
+      <h3>Даша</h3>
+      <div class="sub"><span class="tag a">группа 1</span> · поезд, место 254</div>
+    </div>
+    <div class="card person">
+      <h3>Максим</h3>
+      <div class="sub"><span class="tag b">группа 2</span> · поезд, место 252</div>
+    </div>
+    <div class="card person">
+      <h3>Аня</h3>
+      <div class="sub"><span class="tag b">группа 2</span> · поезд, место 253</div>
+    </div>
+  </div>
+</section>
+
+<section id="hotel">
+  <h2>Отель в Мерибеле</h2>
+  <div class="card">
+    <h3 style="margin:0 0 4px">Le Grand Cœur &amp; Spa</h3>
+    <div class="muted">86 Rue du Grand Cœur, 73550 Méribel · ресепшен работает круглосуточно</div>
+    <table style="margin-top:12px">
+      <tr><th>Номер</th><th>Даты</th><th>Гость</th><th>Цена</th></tr>
+      <tr><td>Standard, две кровати, окна на север</td><td>7 → 13 фев<br><span class="muted">6 ночей</span></td><td>Аня + 1</td><td class="num">450 € / ночь</td></tr>
+      <tr><td>Deluxe, окна на запад</td><td>7 → 12 фев<br><span class="muted">5 ночей</span></td><td>Максим + 1</td><td class="num">890 € / ночь</td></tr>
+    </table>
+    <p style="margin:12px 0 0;font-size:14px">Завтрак включён. Отдельно оплачиваются туристический налог (2,86 € в день с человека) и ужин (90 € в день с человека, по желанию).<br>
+    <b>Платить можно только в евро, American Express не принимают.</b> Карта оставлена как гарантия, предоплаты нет.</p>
+  </div>
+</section>
+
+<section id="contacts">
+  <h2>Контакты</h2>
+  <div class="grid2">
+    <div class="card">
+      <b>Le Grand Cœur &amp; Spa</b><br>
+      <a href="tel:+33479086003">+33 4 79 08 60 03</a><br>
+      <a href="mailto:reception@legrandcoeur.com">reception@legrandcoeur.com</a><br>
+      <a href="https://legrandcoeur.com" target="_blank">legrandcoeur.com</a><br>
+      <a href="https://maps.google.com/?q=45.39763,6.567432" target="_blank">Открыть на карте</a>
+    </div>
+    <div class="card">
+      <b>Аэроклуб</b> (оформлял авиабилеты)<br>
+      <a href="tel:+74957441111">+7 495 744-11-11</a><br><br>
+      <b>SNCF</b> (обмен и возврат билетов на поезд)<br>
+      <a href="tel:+33184943635">+33 1 84 94 36 35</a><br>
+      <span class="muted" style="font-size:14px">Бесплатно до 31 января, потом 19 € за билет</span>
+    </div>
+  </div>
+</section>
+
+<p class="muted" style="font-size:13px;margin-top:32px">Обновлено 19 декабря 2026.</p>
+</div>
+</body>
+</html>
