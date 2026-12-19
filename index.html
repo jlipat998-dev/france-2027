@@ -64,13 +64,14 @@
 <header>
   <p>4–13 февраля 2027 · Юля, Максим, Аня, Даша</p>
   <h1>Франция: Париж → Мерибель → Женева</h1>
-  <p>Программа поездки в одном месте. Сами билеты у Юли, а копии лежат в общей семейной папке.</p>
+  <p>Программа поездки в одном месте. Билеты и брони открываются по паролю.</p>
 </header>
 
 <nav>
   <a href="#todo">Что ещё не готово</a>
   <a href="#program">Программа</a>
   <a href="#docs">Кто где</a>
+  <a href="#vault">🔒 Билеты</a>
   <a href="#hotel">Отель</a>
   <a href="#contacts">Контакты</a>
 </nav>
@@ -196,6 +197,23 @@
   </div>
 </section>
 
+<section id="vault">
+  <h2>🔒 Билеты и брони</h2>
+  <div class="card">
+    <div id="lock">
+      <p style="margin:0 0 10px">Билеты зашифрованы. Чтобы их открыть, введите пароль, который прислала Юля.</p>
+      <form id="pwform" style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="pw" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="xxxx-xxxx-xxxx"
+          style="flex:1;min-width:180px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)">
+        <button type="submit" style="font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:var(--card)">Открыть</button>
+      </form>
+      <label style="display:block;margin-top:8px;font-size:14px" class="muted"><input type="checkbox" id="remember"> Запомнить на этом телефоне</label>
+      <p id="msg" class="muted" style="margin:8px 0 0;font-size:14px"></p>
+    </div>
+    <div id="unlocked" hidden></div>
+  </div>
+</section>
+
 <section id="hotel">
   <h2>Отель в Мерибеле</h2>
   <div class="card">
@@ -233,5 +251,47 @@
 
 <p class="muted" style="font-size:13px;margin-top:32px">Обновлено 19 декабря 2026.</p>
 </div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let vault=null;
+  async function getVault(){ if(!vault){ const r=await fetch('vault.bin',{cache:'no-cache'}); vault=new Uint8Array(await r.arrayBuffer()); } return vault; }
+  async function unlock(pw){
+    const v=await getVault();
+    const salt=v.slice(0,16), iv=v.slice(16,28), ct=v.slice(28);
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct);
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  function render(data){
+    const groups={};
+    data.files.forEach(f=>{
+      const bin=Uint8Array.from(atob(f.data),c=>c.charCodeAt(0));
+      f.url=URL.createObjectURL(new Blob([bin],{type:f.type}));
+      (groups[f.who]=groups[f.who]||[]).push(f);
+    });
+    let h='<div class="people">';
+    for(const who in groups){
+      h+='<div><h3 style="margin:0 0 4px;font-size:17px">'+esc(who)+'</h3>';
+      groups[who].forEach(f=>{ h+='<a class="doc" href="'+f.url+'" target="_blank" download="'+esc(f.name)+'"><b>'+(f.type==='application/pdf'?'📄':'🖼')+'</b> '+esc(f.label)+'</a>'; });
+      h+='</div>';
+    }
+    h+='</div><table style="margin-top:16px"><tr><th>Бронь</th><th>Код</th></tr>';
+    data.codes.forEach(c=>{ h+='<tr><td>'+esc(c[0])+'</td><td><span class="code">'+esc(c[1])+'</span></td></tr>'; });
+    h+='</table><p class="muted" style="font-size:14px;margin:10px 0 0">По коду брони и фамилии можно пройти онлайн-регистрацию в приложении Turkish Airlines. <a href="#" id="forget">Выйти и забыть пароль</a></p>';
+    $('unlocked').innerHTML=h; $('unlocked').hidden=false; $('lock').hidden=true;
+    $('forget').onclick=e=>{e.preventDefault(); localStorage.removeItem('trip-pw'); location.reload();};
+  }
+  async function attempt(pw,save){
+    $('msg').textContent='Открываю…';
+    try{ const d=await unlock(pw.trim().toLowerCase()); if(save) localStorage.setItem('trip-pw',pw.trim().toLowerCase()); render(d); }
+    catch(e){ $('msg').textContent='Пароль не подошёл. Проверьте и попробуйте ещё раз.'; localStorage.removeItem('trip-pw'); }
+  }
+  $('pwform').addEventListener('submit',e=>{e.preventDefault(); attempt($('pw').value,$('remember').checked);});
+  const saved=localStorage.getItem('trip-pw'); if(saved) attempt(saved,true);
+})();
+</script>
 </body>
 </html>
